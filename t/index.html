@@ -349,16 +349,79 @@ and vegetables </p>
 </div>
 
 <!-- ============================================================ -->
-<h2>2. Càlcul del test t de Welch</h2>
-
-<div class="calc">
-  <div class="et">Estadístic t</div>
-  \[
-    t = \frac{9{,}80 - 8{,}90}{\sqrt{\dfrac{1{,}44}{12} + \dfrac{1{,}21}{12}}}
-      = \frac{0{,}90}{\sqrt{0{,}1200 + 0{,}1008}}
-      = \frac{0{,}90}{0{,}4700} \approx 1{,}915
-  \]
+<div style="max-width:650px; margin:auto;">
+  <h2 style="text-align:center;">Distribució t de Student</h2>
+  <canvas id="graficaT"></canvas>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const x = [];
+const y = [];
+
+function gamma(z) {
+  const p = [
+    676.5203681218851, -1259.1392167224028,
+    771.3234287776531, -176.6150291621406,
+    12.507343278686905, -0.13857109526572012,
+    9.984369578019572e-6, 1.5056327351493116e-7
+  ];
+  if (z < 0.5) return Math.PI /
+    (Math.sin(Math.PI*z)*gamma(1-z));
+  z -= 1;
+  let a = 0.9999999999998099;
+  p.forEach((v,i) => a += v/(z+i+1));
+  const t = z + 7.5;
+  return Math.sqrt(2*Math.PI)*Math.pow(t,z+0.5)*
+    Math.exp(-t)*a;
+}
+
+function tStudent(v, gl) {
+  return gamma((gl+1)/2) /
+    (Math.sqrt(gl*Math.PI)*gamma(gl/2)) *
+    Math.pow(1+v*v/gl, -(gl+1)/2);
+}
+
+for (let i=-5; i<=5; i+=0.05) {
+  x.push(i);
+  y.push(tStudent(i, 5.36));
+}
+
+new Chart(document.getElementById('graficaT'), {
+  type: 'line',
+  data: {
+    labels: x,
+    datasets: [{
+      label: 'Distribució t (gl = 5,36)',
+      data: y,
+      borderColor: '#287a45',
+      borderWidth: 2,
+      pointRadius: 0,
+      fill: false
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: true }
+    },
+    scales: {
+      x: {
+        title: {
+          display: true,
+          text: 'Valor t'
+        }
+      },
+      y: {
+        title: {
+          display: true,
+          text: 'Densitat de probabilitat'
+        }
+      }
+    }
+  }
+});
+</script>
 
 <div class="calc">
   <div class="et">Graus de llibertat de Welch</div>
