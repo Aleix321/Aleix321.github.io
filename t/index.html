@@ -349,87 +349,54 @@ and vegetables </p>
 </div>
 
 <!-- ============================================================ -->
-<div style="max-width:650px; margin:auto;">
-  <h2 style="text-align:center;">Distribució t de Student</h2>
-  <canvas id="graficaT"></canvas>
-</div>
+<div style="max-width:700px; margin:30px auto; padding:25px;
+background:#f5f5f5; border-radius:12px; font-family:Arial;">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-const x = [];
-const y = [];
+<h2 style="text-align:center;">Prova t de Welch</h2>
 
-function gamma(z) {
-  const p = [
-    676.5203681218851, -1259.1392167224028,
-    771.3234287776531, -176.6150291621406,
-    12.507343278686905, -0.13857109526572012,
-    9.984369578019572e-6, 1.5056327351493116e-7
-  ];
-  if (z < 0.5) return Math.PI /
-    (Math.sin(Math.PI*z)*gamma(1-z));
-  z -= 1;
-  let a = 0.9999999999998099;
-  p.forEach((v,i) => a += v/(z+i+1));
-  const t = z + 7.5;
-  return Math.sqrt(2*Math.PI)*Math.pow(t,z+0.5)*
-    Math.exp(-t)*a;
-}
+<h3>Dades de la vitamina C</h3>
 
-function tStudent(v, gl) {
-  return gamma((gl+1)/2) /
-    (Math.sqrt(gl*Math.PI)*gamma(gl/2)) *
-    Math.pow(1+v*v/gl, -(gl+1)/2);
-}
+<p><strong>Síndria ecològica:</strong></p>
+<p>Mitjana = 5,26 | SD = 1,21 | n = 6</p>
+<p>Variància = 1,4641</p>
 
-for (let i=-5; i<=5; i+=0.05) {
-  x.push(i);
-  y.push(tStudent(i, 5.36));
-}
+<p><strong>Síndria convencional:</strong></p>
+<p>Mitjana = 4,05 | SD = 0,23 | n = 6</p>
+<p>Variància = 0,0529</p>
 
-new Chart(document.getElementById('graficaT'), {
-  type: 'line',
-  data: {
-    labels: x,
-    datasets: [{
-      label: 'Distribució t (gl = 5,36)',
-      data: y,
-      borderColor: '#287a45',
-      borderWidth: 2,
-      pointRadius: 0,
-      fill: false
-    }]
-  },
-  options: {
-    responsive: true,
-    plugins: {
-      legend: { display: true }
-    },
-    scales: {
-      x: {
-        title: {
-          display: true,
-          text: 'Valor t'
-        }
-      },
-      y: {
-        title: {
-          display: true,
-          text: 'Densitat de probabilitat'
-        }
-      }
-    }
-  }
-});
-</script>
+<hr>
 
-<div class="calc">
-  <div class="et">Graus de llibertat de Welch</div>
-  \[
-    df = \frac{(0{,}1200 + 0{,}1008)^2}{\dfrac{0{,}1200^2}{11} + \dfrac{0{,}1008^2}{11}}
-       = \frac{0{,}2208^2}{0{,}001309 + 0{,}000924}
-       \approx 21{,}8 \;\to\; 21
-  \]
+<h3>Fórmula de Welch</h3>
+
+<p style="text-align:center; font-size:18px;">
+t = (x̄₁ - x̄₂) / √(SD₁²/n₁ + SD₂²/n₂)
+</p>
+
+<h3>Substitució de les dades</h3>
+
+<p style="text-align:center;">
+t = (5,26 - 4,05) / √(1,21²/6 + 0,23²/6)
+</p>
+
+<p style="text-align:center; font-size:24px; color:#287a45;">
+<strong>t = 2,41</strong>
+</p>
+
+<hr>
+
+<h3>Resultats</h3>
+
+<p>Graus de llibertat: 5,36</p>
+<p>Valor p: 0,058</p>
+
+<h3>Conclusió</h3>
+
+<p>
+La síndria ecològica presenta una mitjana de vitamina C superior
+a la convencional. Tot i això, la diferència no és estadísticament
+significativa, ja que el valor p (0,058) és superior a 0,05.
+</p>
+
 </div>
 
 <!-- ============================================================ -->
